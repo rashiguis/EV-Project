@@ -37,7 +37,3 @@ Visit `http://localhost:3000`
 - 🤝 [Contributing](./CONTRIBUTING.md)
 - 📄 [License](./LICENSE) - MIT
 
-## Contact
-📧 Email: your.email@example.com | 🐙 GitHub: [@yourusername](https://github.com/yourusername)
-
-Made with ❤️ for education & sustainability
