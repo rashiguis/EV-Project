@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+body {
+  background-color: #0b0f19;
+  color: #f8fafc;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0b0f19; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+/* Existing Animations */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes powerFlow {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-power-flow {
+  stroke-dasharray: 8, 6;
+  animation: powerFlow 0.6s linear infinite;
+}
+
+@keyframes pulseHeat {
+  0%, 100% { opacity: 0.1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.15); }
+}
+
+.animate-heat {
+  animation: pulseHeat 2.5s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: rgba(19, 27, 47, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* NEW: Telemetry Animations */
+@keyframes shakeCritical {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px) rotate(-1deg); }
+  75% { transform: translateX(3px) rotate(1deg); }
+}
+
+.animate-shake-critical {
+  animation: shakeCritical 0.2s ease-in-out infinite;
+}
+
+@keyframes tiltHighRPM {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.animate-tilt {
+  animation: tiltHighRPM 1.5s ease-in-out infinite;
+}
+
+@keyframes titlePulseActive {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.02); opacity: 1; text-shadow: 0 0 10px rgba(6,182,212,0.8); }
+}
+
+.animate-title-active {
+  animation: titlePulseActive 2s ease-in-out infinite;
+}
+
+@keyframes flowingDashes {
+  0% { background-position: 200% 0; }
+  100% { background-position: 0 0; }
+}
+
+.bg-flowing-dashes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,0.2) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255,255,255,0.2) 50%,
+    rgba(255,255,255,0.2) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 20px 20px;
+  animation: flowingDashes 1.5s linear infinite;
+}
